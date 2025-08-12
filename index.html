@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trez Gardner — O.B. Roadside Pros</title>
+  <meta name="description" content="Tap to call, text, or save contact for O.B. Roadside Pros (Non-Towing).">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <meta name="theme-color" content="#CC5C1A">
+  <link rel="preload" href="styles.css" as="style">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    function logClick(action) {
+      try {
+        const k = 'ob_clicks';
+        const data = JSON.parse(localStorage.getItem(k) || '{}');
+        data[action] = (data[action]||0)+1;
+        localStorage.setItem(k, JSON.stringify(data));
+      } catch(e){}
+    }
+  </script>
+</head>
+<body>
+  <main class="card">
+    <div class="header">
+      <div class="logo-wrap"><img src="assets/logo.png" alt="Logo"></div>
+      <div>
+        <h1>Trez Gardner <span class="badge">Owner / Operator</span></h1>
+        <div class="sub">O.B. Roadside Pros • <span class="brand">NON‑TOWING</span></div>
+      </div>
+    </div>
+    <div class="actions">
+      <a class="btn primary" href="tel:19017452474" onclick="logClick('call')">Call Now • (901) 745-2474</a>
+      <a class="btn" href="sms:19017452474" onclick="logClick('sms')">Send Text</a>
+    </div>
+    <div class="actions" style="margin-top:0;">
+      <a class="btn" href="contact.vcf" download onclick="logClick('vcf')">Save Contact (.vcf)</a>
+      <a class="btn" href="https://example.com/obroadsidepros" target="_blank" rel="noopener" onclick="logClick('site')">Visit Website</a>
+    </div>
+    <div class="section">
+      <h2>Services (Non-Towing)</h2>
+      <ul>
+        <li>Lockouts</li><li>Jump Starts</li><li>Fuel Delivery (Gas & Diesel)</li><li>Tire Change / Flat Assist</li>
+      </ul>
+      <p class="small" style="margin-top:12px;">Call for rates — available evenings & late night.</p>
+    </div>
+    <hr>
+    <div class="footer">
+      <div class="copy">© O.B. Roadside Pros</div>
+      <div class="qr">NFC • QR</div>
+    </div>
+  </main>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js').catch(()=>{});
+      });
+    }
+  </script>
+</body>
+</html>
