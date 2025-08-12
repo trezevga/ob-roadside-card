@@ -1,6 +1,6 @@
 
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open('ob-v1').then(cache => cache.addAll([
+  event.waitUntil(caches.open('ob-v2').then(cache => cache.addAll([
     './','./index.html','./styles.css','./manifest.webmanifest',
     './contact.vcf','./assets/icon-192.png','./assets/icon-512.png','./assets/logo.png'
   ]).catch(()=>{})));
